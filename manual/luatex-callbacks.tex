@@ -62,6 +62,16 @@ The keys in the table are the known callback names, the value is a boolean where
 \type {true} means that the callback is currently set (active).
 
 \startfunctioncall
+<table> info =
+    callback.listidx()
+\stopfunctioncall
+
+
+The table is an array of known callback names. This can be useful for debugging,
+such as when an error message displays the callback index instead of its name.
+
+
+\startfunctioncall
 <function> f = callback.find(callback_name)
 \stopfunctioncall
 
