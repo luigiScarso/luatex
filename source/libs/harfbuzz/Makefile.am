@@ -1,4 +1,4 @@
-## $Id: Makefile.am 78275 2026-03-05 02:03:39Z kakuto $
+## $Id: Makefile.am 78312 2026-03-07 22:46:37Z kakuto $
 ## Proxy Makefile.am to build harfbuzz for TeX Live.
 ##
 ##   Copyright 2016-2017 Karl Berry <tex-live@tug.org>
@@ -52,7 +52,6 @@ libharfbuzz_a_SOURCES = \
 	@HARFBUZZ_TREE@/src/hb-subset-table-layout.cc \
 	@HARFBUZZ_TREE@/src/hb-subset-table-other.cc \
 	@HARFBUZZ_TREE@/src/hb-subset-table-var.cc \
-	@HARFBUZZ_TREE@/src/hb-vector-svg-subset.cc \
 	@HARFBUZZ_TREE@/src/hb-subset.cc
 
 ## Graphite library
