@@ -1,5 +1,10 @@
 2026-04-08 Luigi Scarso <luigi.scarso@gmail.com>
 
+	* Fixed io.tmpdir in --safer mode. LuaTeX 1.25.5
+
+
+2026-04-08 Luigi Scarso <luigi.scarso@gmail.com>
+
 	* Fixed io.open in --safer mode. LuaTeX 1.25.4
 
 
