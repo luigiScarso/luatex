@@ -7,7 +7,8 @@
 --     copyright = 'LuaTeX Development Team',
 -- }
 
-LUATEXCOREVERSION = 1.180 -- we reflect the luatex version where changes happened
+
+LUATEXCOREVERSION = 1.254 -- we reflect the luatex version where changes happened
 
 -- This file overloads some Lua functions. The readline variants provide the same
 -- functionality as LuaTeX <= 1.04 and doing it this way permits us to keep the
@@ -395,7 +396,7 @@ if saferoption == 1 then
     os.kpsepopen = installdummy("os.kpsepopen")
 
     io.popen   = installdummy("io.popen")
-    io.open    = installdummy("io.open",luatex_io_open_readonly)
+    io.open    = installdummy("io.open")
 
     os.rename  = installdummy("os.rename")
     os.remove  = installdummy("os.remove")
