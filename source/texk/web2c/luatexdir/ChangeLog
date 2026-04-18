@@ -1,5 +1,10 @@
 2026-04-11 Luigi Scarso <luigi.scarso@gmail.com>
 
+	* Fixed math italic (H.Hagen). LuaTeX 1.25.8
+
+
+2026-04-11 Luigi Scarso <luigi.scarso@gmail.com>
+
 	* Fixed wrong luatex_version. Synced with TeXLive rev. 78663. LuaTeX 1.25.7
 	
 
