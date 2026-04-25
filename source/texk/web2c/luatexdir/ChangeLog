@@ -1,5 +1,10 @@
 2026-04-11 Luigi Scarso <luigi.scarso@gmail.com>
 
+	* Synced with TeXLive rev. 78806: HarfBUzz 14.2.0, libpng 1.6.58. LuaTeX 1.25.9
+
+
+2026-04-11 Luigi Scarso <luigi.scarso@gmail.com>
+
 	* Fixed math italic (H.Hagen). LuaTeX 1.25.8
 
 
