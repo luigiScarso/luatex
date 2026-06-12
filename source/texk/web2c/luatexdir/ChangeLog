@@ -1,5 +1,11 @@
 2026-06-09 Luigi Scarso <luigi.scarso@gmail.com>
 
+	* Fixed coordinate corruption with spurious enddir node (Udi Fogiel)	
+	*  LuaTeX 1.26.1
+
+
+2026-06-09 Luigi Scarso <luigi.scarso@gmail.com>
+
 	*  LuaTeX 1.26.0
 
          
