@@ -6427,6 +6427,9 @@ echo 'tldbg:_KPSE_RECURSE  checking: texdoctk' >&5
 echo 'tldbg:_KPSE_RECURSE  checking: tpic2pdftex' >&5
 
   echo 'tldbg:_KPSE_RECURSE   omitting from CONF_SUBDIRS, have_tpic2pdftex not defined' >&5
+echo 'tldbg:_KPSE_RECURSE  checking: utfpatgen' >&5
+
+  echo 'tldbg:_KPSE_RECURSE   omitting from CONF_SUBDIRS, have_utfpatgen not defined' >&5
 echo 'tldbg:_KPSE_RECURSE  checking: vlna' >&5
 
   echo 'tldbg:_KPSE_RECURSE   omitting from CONF_SUBDIRS, have_vlna not defined' >&5
