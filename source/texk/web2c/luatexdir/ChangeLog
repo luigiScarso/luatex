@@ -1,3 +1,9 @@
+2026-08-15 Luigi Scarso <luigi.scarso@gmail.com>
+
+	* Several code refactoring operations based on the results of the GCC 16.1 analyzer
+        * LuaTeX 1.27.0
+
+
 2026-07-03 Luigi Scarso <luigi.scarso@gmail.com>
 
         * source/libs/pplib/pplib-src/src/ppload.c: changed
