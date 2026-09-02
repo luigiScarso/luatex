@@ -1,3 +1,10 @@
+2026-09-02 Luigi Scarso <luigi.scarso@gmail.com>
+
+	* New primitive for italic correction: 
+          setting \mathlargeoperatormode to a positive value enforces 
+          the traditional TeX path (with zero being the default) (HH).
+        * LuaTeX 1.27.1
+
 2026-08-15 Luigi Scarso <luigi.scarso@gmail.com>
 
 	* Several code refactoring operations based on the results of the GCC 16.1 analyzer
