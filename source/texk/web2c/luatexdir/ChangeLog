@@ -1,3 +1,8 @@
+2026-09-21 Luigi Scarso <luigi.scarso@gmail.com>
+
+	* Patch for LuaTeX's \variablefam (M.F. Krüger)
+	* Luatex 1.27.2
+
 2026-09-02 Luigi Scarso <luigi.scarso@gmail.com>
 
 	* New primitive for italic correction: 
