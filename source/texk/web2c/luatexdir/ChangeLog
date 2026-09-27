@@ -1,5 +1,11 @@
 2026-09-21 Luigi Scarso <luigi.scarso@gmail.com>
 
+	* Sync with upstream luaharfbuzz commit  (Udi Fogiel)
+	* Luatex 1.27.3
+
+
+2026-09-21 Luigi Scarso <luigi.scarso@gmail.com>
+
 	* Patch for LuaTeX's \variablefam (M.F. Krüger)
 	* Luatex 1.27.2
 
