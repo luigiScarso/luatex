@@ -1,4 +1,10 @@
-2026-09-21 Luigi Scarso <luigi.scarso@gmail.com>
+2026-09-27 Luigi Scarso <luigi.scarso@gmail.com>
+
+	* Some fixes for synctex  (Ronnie Chen)
+	* Luatex 1.27.4
+
+
+2026-09-27 Luigi Scarso <luigi.scarso@gmail.com>
 
 	* Sync with upstream luaharfbuzz commit  (Udi Fogiel)
 	* Luatex 1.27.3

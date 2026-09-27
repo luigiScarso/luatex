@@ -2070,7 +2070,9 @@ halfword copy_node(const halfword p)
         \stoptyping
         */
     } else if (synctex_par) {
-        /*tex Handle synctex extension. */
+        /*tex Handle synctex extension.
+
+        \starttyping
         switch (t) {
             case math_node:
                 synctex_tag_math(r) = cur_input.synctex_tag_field;
@@ -2081,6 +2083,8 @@ halfword copy_node(const halfword p)
                 synctex_line_kern(r) = line;
                 break;
         }
+        \stoptyping
+        */
     }
     if (nodetype_has_attributes(t)) {
         add_node_attr_ref(node_attr(p));
