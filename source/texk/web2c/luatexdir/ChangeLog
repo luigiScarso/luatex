@@ -1,7 +1,10 @@
 2026-10-02 Luigi Scarso <luigi.scarso@gmail.com>
 
-	* Recursive use of \input is no longer allowed.
 	* Luatex 1.27.5
+
+2026-10-02 Luigi Scarso <luigi.scarso@gmail.com>
+
+	* Recursive use of \input is no longer allowed.
 
 
 2026-09-27 Luigi Scarso <luigi.scarso@gmail.com>
