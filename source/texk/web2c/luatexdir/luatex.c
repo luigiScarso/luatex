@@ -33,8 +33,8 @@
 */
 
 int luatex_version = 127;
-int luatex_revision = '5';
-const char *luatex_version_string = "1.27.5";
+int luatex_revision = '6';
+const char *luatex_version_string = "1.27.6";
 const char *engine_name = my_name;
 
 #include <kpathsea/c-ctype.h>
