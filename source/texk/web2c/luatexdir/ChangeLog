@@ -1,9 +1,15 @@
+2026-10-14 Luigi Scarso <luigi.scarso@gmail.com>
+	
+	 * Fixed pplib-src/src/ppcrypt.c. See details in source/libs/pplib/ChangeLog .
+
+
 2026-10-07 Luigi Scarso <luigi.scarso@gmail.com>
 
 	*  Fix for a bug when a VF packet length extends past EOF (thanks to 정동우)
 	*  luatex_svn_revision updated: it is now a date YYYYmmddHHMMSS UTC. Available in status.list() as 'development_id'
 	*  New luatex_release_name. Available as Available in status.list() as 'luatex_release_name'
 	*  Luatex 1.27.6 -- 🌿 🄸 🅃 '🅂  🄼 🄾 🅁 🄴  🄵 🅄 🄽  🅃 🄾  🄲 🄾 🄼 🄿 🅄 🅃 🄴  🌿
+
 
 
 2026-10-02 Luigi Scarso <luigi.scarso@gmail.com>
