@@ -1,5 +1,11 @@
 2026-10-14 Luigi Scarso <luigi.scarso@gmail.com>
 	
+	*  Patches for links around visually non contiguous bidirictional text.   (Udi Fogiel)
+	*  LuaTeX 1.27.7
+
+
+2026-10-14 Luigi Scarso <luigi.scarso@gmail.com>
+	
 	 * Fixed pplib-src/src/ppcrypt.c. See details in source/libs/pplib/ChangeLog .
 
 
