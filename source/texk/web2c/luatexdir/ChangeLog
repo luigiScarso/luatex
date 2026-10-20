@@ -1,5 +1,11 @@
 2026-10-14 Luigi Scarso <luigi.scarso@gmail.com>
 	
+	* Fix for tex.get("[etex]penalties") including a second "true"
+	  argument for getting the count only (H.Hagen)
+	* LuaTeX 1.27.8
+
+2026-10-14 Luigi Scarso <luigi.scarso@gmail.com>
+	
 	*  Patches for links around visually non contiguous bidirictional text.   (Udi Fogiel)
 	*  LuaTeX 1.27.7
 
@@ -15,7 +21,6 @@
 	*  luatex_svn_revision updated: it is now a date YYYYmmddHHMMSS UTC. Available in status.list() as 'development_id'
 	*  New luatex_release_name. Available as Available in status.list() as 'luatex_release_name'
 	*  Luatex 1.27.6 -- 🌿 🄸 🅃 '🅂  🄼 🄾 🅁 🄴  🄵 🅄 🄽  🅃 🄾  🄲 🄾 🄼 🄿 🅄 🅃 🄴  🌿
-
 
 
 2026-10-02 Luigi Scarso <luigi.scarso@gmail.com>

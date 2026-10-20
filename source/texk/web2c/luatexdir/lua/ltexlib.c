@@ -2085,7 +2085,7 @@ static int get_parshape(lua_State * L)
     return 1;
 }
 
-static int get_etex_parshape(lua_State * L, int code)
+static int get_etex_penalties(lua_State * L, int code, int b)
 {
     halfword ptr = null;
     switch (code) {
@@ -2103,13 +2103,18 @@ static int get_etex_parshape(lua_State * L, int code)
             break;
     }
     if (ptr != null) {
-        int m = 1;
-        int n = vinfo(ptr + 1) + 1;
-        lua_createtable(L, n, 0);
-        while (m <= n) {
-            lua_pushinteger(L, penalty(ptr + m));
-            lua_rawseti(L, -2, m);
-            m++;
+        /* see scanning.c : case set_etex_shape_cmd */ 
+        int n = penalty(ptr);
+        if (b == 1) { 
+            lua_pushinteger(L, n);
+        } else {
+            int m = 1;
+            lua_createtable(L, n, 0);
+            while (m <= n) {
+                lua_pushinteger(L, penalty(ptr + m));
+                lua_rawseti(L, -2, m);
+                m++;
+            }
         }
     } else {
         lua_pushnil(L);
@@ -2187,7 +2192,7 @@ static int gettex(lua_State * L)
                 retval = get_parshape(L);
                 break;
             case set_etex_shape_cmd:
-                retval = get_etex_parshape(L, cur_code);
+                retval = get_etex_penalties(L, cur_code, b);
                 break;
             default:
                 lua_pushnil(L);
