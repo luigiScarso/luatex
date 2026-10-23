@@ -3053,6 +3053,12 @@ static int tex_run_linebreak(lua_State * L)
     pop_nest();
     if (parshape != equiv(par_shape_loc))
         flush_node(parshape);
+    if (interlinepenalties != equiv(inter_line_penalties_loc))
+        flush_node(interlinepenalties);
+    if (clubpenalties != equiv(club_penalties_loc))
+        flush_node(clubpenalties);
+    if (widowpenalties != equiv(widow_penalties_loc))
+        flush_node(widowpenalties);
     return 2;
 }
 

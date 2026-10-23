@@ -1,12 +1,20 @@
+2026-10-23 Luigi Scarso <luigi.scarso@gmail.com>
+	
+	* minor fixes to tex.linebreak  (Udi Fogiel)
+	* luatex_revision is an int not more limited to '0',..,'9'
+	* LuaTeX 1.27.9
+
+
 2026-10-14 Luigi Scarso <luigi.scarso@gmail.com>
 	
 	* Fix for tex.get("[etex]penalties") including a second "true"
 	  argument for getting the count only (H.Hagen)
 	* LuaTeX 1.27.8
 
+	
 2026-10-14 Luigi Scarso <luigi.scarso@gmail.com>
 	
-	*  Patches for links around visually non contiguous bidirictional text.   (Udi Fogiel)
+	*  Patches for links around visually non contiguous bidirictional text (Udi Fogiel)
 	*  LuaTeX 1.27.7
 
 
