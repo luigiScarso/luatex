@@ -2954,8 +2954,8 @@ static int tex_run_linebreak(lua_State * L)
     j = check_isnode(L, 1);     /* the value */
     vlink(temp_head) = *j;
     p = *j;
-    if ((!is_char_node(vlink(*j))) && ((type(vlink(*j)) == local_par_node))) {
-        paragraph_dir = local_par_dir(vlink(*j));
+    if ((!is_char_node(p)) && (type(p) == local_par_node)) {
+        paragraph_dir = local_par_dir(p);
     }
 
     while (vlink(p) != null)

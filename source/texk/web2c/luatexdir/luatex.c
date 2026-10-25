@@ -28,13 +28,13 @@
 /*
     The version number can be queried with \.{\\luatexversion} and the revision with
     with \.{\\luatexrevision}. Traditionally the revision can be any character and
-    pdf\TeX\ occasionally used no digits, but we use an int;
-    optionally, |engine_name| can be used in special situations.
+    pdf\TeX\ occasionally used no digits, but we use an integer.
+
 */
 
 int luatex_version = 127;
-int luatex_revision = 9;
-const char *luatex_version_string = "1.27.9";
+int luatex_revision = 10;
+const char *luatex_version_string = "1.27.10";
 const char *engine_name = my_name;
 
 #include <kpathsea/c-ctype.h>

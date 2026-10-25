@@ -1,5 +1,11 @@
 2026-10-23 Luigi Scarso <luigi.scarso@gmail.com>
 	
+	* Fixed wrong node test  for direction to tex.linebreak  (Udi Fogiel)
+	* LuaTeX 1.27.10
+
+
+	2026-10-23 Luigi Scarso <luigi.scarso@gmail.com>
+	
 	* minor fixes to tex.linebreak  (Udi Fogiel)
 	* luatex_revision is an int not more limited to '0',..,'9'
 	* LuaTeX 1.27.9
