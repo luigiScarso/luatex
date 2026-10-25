@@ -1,4 +1,9 @@
-2026-10-23 Luigi Scarso <luigi.scarso@gmail.com>
+2026-10-22 Luigi Scarso <luigi.scarso@gmail.com>
+	
+	* A few different (and more strict) checks in tex.linebreak (H.Hagen)
+	* LuaTeX 1.27.11
+
+2026-10-25 Luigi Scarso <luigi.scarso@gmail.com>
 	
 	* Fixed wrong node test  for direction to tex.linebreak  (Udi Fogiel)
 	* LuaTeX 1.27.10
