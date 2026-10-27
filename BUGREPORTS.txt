@@ -15,7 +15,7 @@ When you also send a patch, we have several options:
 The later is our preferred approach but it might take some time
 because we then start from the problem (description and test
 file), not the patch. It might be that we need to come up with
-a solution that reflects thr original intention (or option). We
+a solution that reflects the original intention (or option). We
 cannot simply change the engine. We also might need to bump the
 revision or version number.
 
