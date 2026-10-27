@@ -1,0 +1,23 @@
+When you notice a bug the best approach is to send a mail to the
+maintainers with:
+
+- a description of the bug
+- a test file triggering the bug
+
+When you also send a patch, we have several options:
+
+- when it is a typo or clear bug we can accept it
+- when it influences behaviour we can accept it without being
+   responsible
+- otherwise we have to look into why it was done ths way in
+   the engine which takes time
+
+The later is our preferred approach but it might take some time
+because we then start from the problem (description and test
+file), not the patch. It might be that we need to come up with
+a solution that reflects thr original intention (or option). We
+cannot simply change the engine. We also might need to bump the
+revision or version number.
+
+Luigi & Hans
+
