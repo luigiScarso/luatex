@@ -1720,11 +1720,9 @@ The understood parameters are as follows:
 \NC \type{tracingparagraphs}    \NC number          \NC \NC \NR
 \NC \type{tolerance}            \NC number          \NC \NC \NR
 \NC \type{looseness}            \NC number          \NC \NC \NR
-\NC \type{hyphenpenalty}        \NC number          \NC \NC \NR
-\NC \type{exhyphenpenalty}      \NC number          \NC \NC \NR
-\NC \type{pdfadjustspacing}     \NC number          \NC \NC \NR
+\NC \type{adjustspacing}        \NC number          \NC \NC \NR
 \NC \type{adjdemerits}          \NC number          \NC \NC \NR
-\NC \type{pdfprotrudechars}     \NC number          \NC \NC \NR
+\NC \type{protrudechars}        \NC number          \NC \NC \NR
 \NC \type{linepenalty}          \NC number          \NC \NC \NR
 \NC \type{lastlinefit}          \NC number          \NC \NC \NR
 \NC \type{doublehyphendemerits} \NC number          \NC \NC \NR
@@ -1785,7 +1783,7 @@ all numbers:
 \stoptabulate
 
 Note there are a few things you cannot interface using this function: You cannot
-influence font expansion other than via \type {pdfadjustspacing}, because the
+influence font expansion other than via \type {adjustspacing}, because the
 settings for that take place elsewhere. The same is true for hbadness and hfuzz
 etc. All these are in the \type {hpack} routine, and that fetches its own
 variables via globals.
