@@ -9,7 +9,7 @@ When you also send a patch, we have several options:
 - when it is a typo or clear bug we can accept it
 - when it influences behaviour we can accept it without being
    responsible
-- otherwise we have to look into why it was done ths way in
+- otherwise we have to look into why it was done this way in
    the engine which takes time
 
 The later is our preferred approach but it might take some time
