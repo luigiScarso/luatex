@@ -1,5 +1,10 @@
 2026-10-22 Luigi Scarso <luigi.scarso@gmail.com>
 	
+	* Update tail after new_hyphenationA few different (Udi Fogiel,H.Hagen)
+	* LuaTeX 1.27.12
+
+2026-10-22 Luigi Scarso <luigi.scarso@gmail.com>
+	
 	* A few different (and more strict) checks in tex.linebreak (H.Hagen)
 	* LuaTeX 1.27.11
 
