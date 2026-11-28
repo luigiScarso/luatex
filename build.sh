@@ -23,7 +23,7 @@
 #      --nojit     : don't build luajit 
 #      --buildtag= : build directory <- 'build'-<tag>
 #      --make      : only make, no make distclean; configure
-#      --parallel  : make -j 8 -l 8.0
+#      --parallel  : make -j 4 -l 4.0
 #      --nostrip   : do not strip binary
 #      --warnings= : enable compiler warnings
 #      --lua53     : build luatex  with luatex 53
@@ -77,52 +77,66 @@ WARNINGS=yes
 MINGW=FALSE
 MINGWCROSS32=FALSE
 MINGWCROSS64=FALSE
+AARCH64MINGWCROSS64=FALSE
 MACCROSS=FALSE
+WASICROSS=FALSE
+NR_CROSS=0
 CLANG=FALSE
 CONFHOST=
 CONFBUILD=
-JOBS_IF_PARALLEL=${JOBS_IF_PARALLEL:-8}
-MAX_LOAD_IF_PARALLEL=${MAX_LOAD_IF_PARALLEL:-8}
+JOBS_IF_PARALLEL=${JOBS_IF_PARALLEL:-4}
+MAX_LOAD_IF_PARALLEL=${MAX_LOAD_IF_PARALLEL:-4}
 TARGET_CC=gcc
 TARGET_TCFLAGS=
 STRIPBIN=
+EXEEXT=
 USEMUSL=FALSE
 TEXLIVEOPT=
 
 CFLAGS="$CFLAGS"
 CXXFLAGS="$CXXFLAGS"
 
+RUNTIME=()
+RUNTIMESTR=
 
 until [ -z "$1" ]; do
   case "$1" in
-    --arch=*		) MACCROSS=TRUE; ARCH=`echo $1 | sed 's/--arch=\(.*\)/\1/' ` ;;
-    --build=*		) CONFBUILD="$1"     ;;
-    --buildtag=*	) BUILDTAG="$1"      ;;
-    --clang		) export CC=clang; export CXX=clang++ ; TARGET_CC=$CC ; CLANG=TRUE ;;
-    --debug		) STRIP_LUATEX=FALSE; WARNINGS=max ; CFLAGS="-O0 -g -ggdb3 $CFLAGS" ; CXXFLAGS="-O0 -g -ggdb3 $CXXFLAGS"  ;;
-    --debugopt		) STRIP_LUATEX=FALSE; WARNINGS=max ; CFLAGS="-O3 -g -ggdb3 $CFLAGS" ; CXXFLAGS="-O3 -g -ggdb3 $CXXFLAGS"  ;;
-    --host=*		) CONFHOST="$1"      ;;
-    --jit		) BUILDJIT=TRUE      ;;
-    --jithb		) BUILDJITHB=TRUE    ;;
-    --lua53		) BUILDLUA53=TRUE    ;;
-    --luahb		) BUILDLUAHB=TRUE    ;;
-    --make		) ONLY_MAKE=TRUE     ;;
-    --mingw|--mingw32	) MINGWCROSS32=TRUE  ;;
-    --mingw64		) MINGWCROSS64=TRUE  ;;
-    --musl		) USEMUSL=TRUE       ;; 
-    --nojit		) BUILDJIT=FALSE     ;;
-    --nojithb		) BUILDJITHB=FALSE   ;;
-    --nolua53		) BUILDLUA53=FALSE   ;;
-    --noluahb		) BUILDLUAHB=FALSE   ;;
-    --nostrip		) STRIP_LUATEX=FALSE ;;
-    --parallel		) MAKE="$MAKE -j $JOBS_IF_PARALLEL -l $MAX_LOAD_IF_PARALLEL" ;;
-    --stripbin=*	) STRIPBIN="$1"      ;;
-    --tlopt=*		) TEXLIVEOPT=`echo $1 | sed 's/--tlopt=\(.*\)/\1/' `         ;;
-    --warnings=*	) WARNINGS=`echo $1 | sed 's/--warnings=\(.*\)/\1/' `        ;;
-    *			) echo "ERROR: invalid build.sh parameter: $1"; exit 1       ;;
+    --arch=*			) MACCROSS=TRUE; ARCH=`echo $1 | sed 's/--arch=\(.*\)/\1/' ` ;;
+    --build=*			) CONFBUILD="$1"     ;;
+    --buildtag=*		) BUILDTAG="$1"      ;;
+    --clang			) export CC=clang; export CXX=clang++ ; TARGET_CC=$CC ; CLANG=TRUE ;;
+    --debug			) STRIP_LUATEX=FALSE; WARNINGS=max ; CFLAGS="-O0 -g -ggdb3 $CFLAGS" ; CXXFLAGS="-O0 -g -ggdb3 $CXXFLAGS"  ;;
+    --debugopt			) STRIP_LUATEX=FALSE; WARNINGS=max ; CFLAGS="-O3 -g -ggdb3 $CFLAGS" ; CXXFLAGS="-O3 -g -ggdb3 $CXXFLAGS"  ;;
+    --host=*			) CONFHOST="$1"      ;;
+    --jit			) BUILDJIT=TRUE      ;;
+    --jithb			) BUILDJITHB=TRUE    ;;
+    --lua53			) BUILDLUA53=TRUE    ;;
+    --luahb			) BUILDLUAHB=TRUE    ;;
+    --make			) ONLY_MAKE=TRUE     ;;
+    --mingw|--mingw32		) MINGWCROSS32=TRUE; NR_CROSS=$(( ${NR_CROSS} +1 )) ;;
+    --mingw64			) MINGWCROSS64=TRUE; NR_CROSS=$(( ${NR_CROSS} +1 )) ;;
+    --aarch64mingw64		) AARCH64MINGWCROSS64=TRUE; NR_CROSS=$(( ${NR_CROSS} +1 ))  ;;
+    --wasi                      ) WASICROSS=TRUE; NR_CROSS=$(( ${NR_CROSS} +1 )) ;;
+    --musl			) USEMUSL=TRUE       ;; 
+    --nojit			) BUILDJIT=FALSE     ;;
+    --nojithb			) BUILDJITHB=FALSE   ;;
+    --nolua53			) BUILDLUA53=FALSE   ;;
+    --noluahb			) BUILDLUAHB=FALSE   ;;
+    --nostrip			) STRIP_LUATEX=FALSE ;;
+    --parallel			) MAKE="$MAKE -j $JOBS_IF_PARALLEL -l $MAX_LOAD_IF_PARALLEL" ;;
+    --stripbin=*		) STRIPBIN="$1"      ;;
+    --runtime=*			) RUNTIMESTR="$1"       ;;
+    --tlopt=*			) TEXLIVEOPT=`echo $1 | sed 's/--tlopt=\(.*\)/\1/' `         ;;
+    --warnings=*		) WARNINGS=`echo $1 | sed 's/--warnings=\(.*\)/\1/' `        ;;
+    *				) echo "ERROR: invalid build.sh parameter: $1"; exit 1       ;;
   esac
   shift
 done
+
+if [[ $NR_CROSS >1 ]]; then
+    echo "Error: select at most one option for cross compilation."
+    exit 1
+fi
 
 #
 STRIP=strip
@@ -165,7 +179,7 @@ then
   B=build-windows32
   : ${CONFHOST:=--host=i686-w64-mingw32}
   CFLAGS="-Wno-unknown-pragmas -mtune=nocona -g -O3 $CFLAGS"
-  CXXFLAGS="-Wno-unknown-pragmas -mtune=nocona -g -O3 $CXXFLAGS"
+  CXXFLAGS="-Wno-unknown-pragmas -Wa,-mbig-obj -mtune=nocona -g -O3 $CXXFLAGS"
   LDFLAGS="-Wl,--large-address-aware -Wl,--stack,2621440 $CFLAGS"
   export CFLAGS CXXFLAGS LDFLAGS
 fi
@@ -174,7 +188,7 @@ then
   B=build-windows64
   : ${CONFHOST:=--host=x86_64-w64-mingw32}
   CFLAGS="-Wno-unknown-pragmas -mtune=nocona -g -O3 -fno-lto -fno-use-linker-plugin $CFLAGS"
-  CXXFLAGS="-Wno-unknown-pragmas -mtune=nocona -g -O3 -fno-lto -fno-use-linker-plugin $CXXFLAGS"
+  CXXFLAGS="-Wno-unknown-pragmas -Wa,-mbig-obj  -mtune=nocona -g -O3 -fno-lto -fno-use-linker-plugin $CXXFLAGS"
   LDFLAGS="${LDFLAGS} -fno-lto -fno-use-linker-plugin -static-libgcc -static-libstdc++"
   export CFLAGS CXXFLAGS LDFLAGS
 fi
@@ -196,6 +210,26 @@ then
   STRIP="${CONFHOST#--host=}-strip"
 fi
 
+
+if [ "$AARCH64MINGWCROSS64" = "TRUE" ]
+then
+  LUATEXEXEJIT=luajittex.exe
+  LUATEXEXE=luatex.exe
+  LUATEXEXE53=luatex.exe
+  LUAHBTEXEXEJIT=luajithbtex.exe
+  LUAHBTEXEXE=luahbtex.exe 
+fi
+
+if [ "$WASICROSS" = "TRUE" ]
+then
+  LUATEXEXEJIT=luajittex.wasm
+  LUATEXEXE=luatex.wasm
+  LUATEXEXE53=luatex.wasm
+  LUAHBTEXEXEJIT=luajithbtex.wasm
+  LUAHBTEXEXE=luahbtex.wasm
+fi
+
+
 if [ "$MACCROSS" = "TRUE" ]
 then
   # make sure that architecture parameter is valid
@@ -216,6 +250,8 @@ then
   #STRIP="${CONFHOST#--host=}-strip"
   export CFLAGS CXXFLAGS LDFLAGS
 fi
+
+
 
 if [ "$USEMUSL" = "TRUE" ]
 then
@@ -245,6 +281,12 @@ fi
 if [ "x$STRIPBIN" != "x" ]
 then
  STRIP="${STRIPBIN#--stripbin=}"
+fi
+
+if [ "x$RUNTIMESTR" != "x" ]
+then
+ RUNTIMESTR="${RUNTIMESTR#--runtime=}"
+ RUNTIME=($RUNTIMESTR)
 fi
 
 
@@ -310,9 +352,10 @@ then
 fi
 
 
+
 if [ "$ONLY_MAKE" = "FALSE" ]
 then
-TL_MAKE=$MAKE ../source/configure  $TEXLIVEOPT $CONFHOST $CONFBUILD  $WARNINGFLAGS\
+TL_MAKE=$MAKE ../source/configure $TEXLIVEOPT $CONFHOST $CONFBUILD  $WARNINGFLAGS\
     --enable-silent-rules \
     --disable-all-pkgs \
     --disable-shared    \
@@ -322,6 +365,8 @@ TL_MAKE=$MAKE ../source/configure  $TEXLIVEOPT $CONFHOST $CONFBUILD  $WARNINGFLA
     --disable-ipc \
     --disable-dump-share \
     --disable-native-texlive-build \
+    --disable-euptex  \
+    --disable-euptex-synctex \
     --enable-coremp  \
     --enable-web2c  \
     $LUA53ENABLE  $JITENABLE $LUAHBENABLE $JITHBENABLE \
@@ -393,11 +438,9 @@ fi
 
 
 
-
-
-
 # go back
 cd ..
+
 
 if [ "$STRIP_LUATEX" = "TRUE" ] ;
 then
@@ -422,28 +465,27 @@ else
   echo "lua(jit)tex binary not stripped"
 fi
 
-if [ "$MINGWCROSS32" = "TRUE" ] || [ "$MINGWCROSS64" = "TRUE" ]
+if [ "$MINGWCROSS32" = "TRUE" ] || [ "$MINGWCROSS64" = "TRUE" ] || [ "$AARCH64MINGWCROSS64" = "TRUE" ]
 then
   PATH=$OLDPATH
 fi
 
+
 # show the result
 if [ "$BUILDLUA53" = "TRUE" ]
 then
-ls -l "$B"/texk/web2c/$LUATEXEXE
+ls -l "$B"/texk/web2c/$LUATEXEXE && ${RUNTIME[@]} "$B"/texk/web2c/$LUATEXEXE --credits  1>/dev/null 
 fi    
 if [ "$BUILDLUAHB" = "TRUE" ]
 then
-ls -l "$B"/texk/web2c/$LUAHBTEXEXE
+ls -l "$B"/texk/web2c/$LUAHBTEXEXE && ${RUNTIME[@]} "$B"/texk/web2c/$LUAHBTEXEXE --credits 1>/dev/null 
 fi 
 if [ "$BUILDJIT" = "TRUE" ]
 then
-ls -l "$B"/texk/web2c/$LUATEXEXEJIT
+ls -l "$B"/texk/web2c/$LUATEXEXEJIT && ${RUNTIME[@]} "$B"/texk/web2c/$LUATEXEXEJIT --credits 1>/dev/null 
 fi
 if [ "$BUILDJITHB" = "TRUE" ]
 then
-ls -l "$B"/texk/web2c/$LUAHBTEXEXEJIT
+ls -l "$B"/texk/web2c/$LUAHBTEXEXEJIT && ${RUNTIME[@]} "$B"/texk/web2c/$LUAHBTEXEXEJIT --credits 1>/dev/null 
 fi
-
-
 
