@@ -22,13 +22,11 @@
 #include <kpathsea/tilde.h>
 
 #undef USE_GETPWNAM
-#ifndef _WASI_LUATEX 
-#ifdef HAVE_PWD_H 
+#ifdef HAVE_PWD_H
 #include <pwd.h>
 #define USE_GETPWNAM 1
 #elif defined (WIN32) && !defined (__MINGW32__)
 #define USE_GETPWNAM 1
-#endif
 #endif
 
 #ifdef WIN32
