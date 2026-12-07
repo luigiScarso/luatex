@@ -1,6 +1,6 @@
 2026-11-30 Luigi Scarso <luigi.scarso@gmail.com>
 	
-	* Fix for [Dev-luatex] LuaTeX: on fatal error, remove_pdffile() deletes <jobname>.pdf in the current directory, ignoring --output-directory "
+	* Fix for "[Dev-luatex] LuaTeX: on fatal error, remove_pdffile() deletes <jobname>.pdf in the current directory, ignoring --output-directory"
 	* LuaTeX 1.27.15
 
 	
