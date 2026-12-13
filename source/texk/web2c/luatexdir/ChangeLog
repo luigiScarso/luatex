@@ -1,3 +1,10 @@
+2026-12-13 Luigi Scarso <luigi.scarso@gmail.com>
+	
+	* Fix for Possible Web2C bug: zero engine-name length in .base and .fmt files
+	(see https://tug.org/pipermail/tex-k/2026-October/004396.html)
+	* New FORMAT_ID
+	* Luatex 1.27.17
+
 2026-11-30 Luigi Scarso <luigi.scarso@gmail.com>
 	
 	* 1. pdf.getdestref(n): object number of a numbered destination, also as a forward reference, analogous to pdf.getpageref.
