@@ -1,3 +1,11 @@
+2026-12-28 Luigi Scarso <luigi.scarso@gmail.com>
+	
+	* Only use the ex-font parameter when family 3 holds a suitable font
+	 (See [Dev-luatex] Heap out-of-bounds read of \nullfont parameter 8 in fixup_math_parameters()
+	  when \textfont2 is assigned before \textfont3) Thanks to Andreas Korb
+	* Fixed copy_font() in font/texfont.c 
+	* Luatex 1.27.18
+
 2026-12-13 Luigi Scarso <luigi.scarso@gmail.com>
 	
 	* Fix for Possible Web2C bug: zero engine-name length in .base and .fmt files
