@@ -1,3 +1,8 @@
+2027-01-02 Luigi Scarso <luigi.scarso@gmail.com>
+
+	* Allow whatsits in discretionary nodes (M.F. Krüger)
+	* LuaTeX 1.27.21
+
 2026-12-30  Norbert Preining  <norbert@preining.info>
 
 	* lua/luatex-core.lua (luatex_io_output): new function; when shell

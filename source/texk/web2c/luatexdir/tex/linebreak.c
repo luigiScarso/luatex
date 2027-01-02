@@ -949,17 +949,12 @@ static scaled best_pl_glue[4];
     discretionary) to one of the width arrays.
 
     Replacement texts and discretionary texts are supposed to contain only
-    character nodes, kern nodes, and box or rule nodes.
+    character nodes, kern nodes, box or rule nodes, and whatsits.
 
 */
 
-#define bad_node_in_disc_error(p) { \
-    if (type(p) == whatsit_node) { \
-        formatted_error("linebreak","invalid node with type %s and subtype %i found in discretionary",node_data[type(p)].name,subtype(p)); \
-    } else { \
-        formatted_error("linebreak","invalid node with type %s found in discretionary",node_data[type(p)].name); \
-    } \
-}
+#define bad_node_in_disc_error(p) \
+    formatted_error("linebreak","invalid node with type %s found in discretionary",node_data[type(p)].name)
 
 static void add_to_widths(halfword s, int line_break_dir, int adjust_spacing, scaled * widths)
 {
@@ -990,6 +985,8 @@ if (tracing_lost_chars_par > 3 && ! char_exists(font(s), character(s))) {
                     widths[1] += width(s);
                     break;
                 case disc_node:
+                    break;
+                case whatsit_node:
                     break;
                 default:
                     bad_node_in_disc_error(s);
@@ -1039,6 +1036,8 @@ if (tracing_lost_chars_par > 3 && ! char_exists(font(s), character(s))) {
                     widths[1] -= width(s);
                     break;
                 case disc_node:
+                    break;
+                case whatsit_node:
                     break;
                 default:
                     bad_node_in_disc_error(s);
@@ -2281,8 +2280,8 @@ if (tracing_lost_chars_par > 3 && ! char_exists(font(cur_p), character(cur_p))) 
 
                         Try to break after a discretionary fragment, then |goto
                         done5|. The following code knows that discretionary texts
-                        contain only character nodes, kern nodes, box nodes, and
-                        rule nodes. This branch differs a bit from older engines
+                        contain only character nodes, kern nodes, box nodes, 
+                        rule nodes, and whatsits. This branch differs a bit from older engines
                         because in \LUATEX\ we already have hyphenated the list.
                         This means that we need to skip automatic disc nodes. Of
                         better, we need to treat discretionaries and explicit
